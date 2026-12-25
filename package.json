@@ -1,0 +1,28 @@
+{
+  "name": "pdf-redaction-leak-checker",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI that detects fake PDF redactions (selectable text and account patterns hidden underneath black overlay rectangles).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "check-pdf-redaction": "./bin/check-redaction.mjs"
+  },
+  "scripts": {
+    "demo": "node scripts/create-leaky-demo.mjs && node bin/check-redaction.mjs demo-leaky-statement.pdf"
+  },
+  "keywords": [
+    "pdf",
+    "redaction",
+    "privacy",
+    "security",
+    "pii",
+    "bank-statement",
+    "audit",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yy987y/pdf-redaction-leak-checker.git"
+  },
+  "homepage": "https://redactstatement.com/pdf-redaction-checker/"
+}
