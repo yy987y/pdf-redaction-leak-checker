@@ -6,6 +6,10 @@ A zero-dependency Node.js CLI to verify whether a "redacted" PDF (such as a bank
 > Try the free, 100% browser-local checker (0 KB uploaded, works offline):
 > **[redactstatement.com/pdf-redaction-checker/](https://redactstatement.com/pdf-redaction-checker/)**
 
+![RedactStatement 45-second local PDF redaction leak check and true pixel burn-in demo](assets/demo.gif)
+
+*45-second walkthrough (MP4): [Download 16:9 HD demo video](https://github.com/yy987y/pdf-redaction-leak-checker/releases/download/v1.0.0/redactstatement-demo-16x9.mp4) · All data shown is fictional sample data.*
+
 ---
 
 ## Why This Matters
