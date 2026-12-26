@@ -2,9 +2,16 @@
 
 A zero-dependency Node.js CLI to verify whether a "redacted" PDF (such as a bank statement, pay stub, or contract) still leaks selectable account numbers, routing codes, or text layers underneath black overlay rectangles.
 
-> **Prefer a browser tool with full PDF.js CMap/font decoding and visual overlay inspection?**
-> Try the free, 100% browser-local checker (0 KB uploaded, works offline):
-> **[redactstatement.com/pdf-redaction-checker/](https://redactstatement.com/pdf-redaction-checker/)**
+Runs entirely on your machine: it only uses Node's built-in `fs`, `path`, and `zlib` modules and makes no network requests.
+
+```bash
+# Run straight from GitHub (Node.js 18+, nothing to install)
+npx github:yy987y/pdf-redaction-leak-checker path/to/statement.pdf
+```
+
+> **Prefer a GUI?** The same check runs in your browser at
+> [redactstatement.com/pdf-redaction-checker/](https://redactstatement.com/pdf-redaction-checker/) —
+> free, the PDF is processed locally (0 KB uploaded), and it uses PDF.js for full font/CMap decoding.
 
 ![RedactStatement 45-second local PDF redaction leak check and true pixel burn-in demo](assets/demo.gif)
 
@@ -37,7 +44,7 @@ PDF Redaction Leak Check — demo-leaky-statement.pdf
 ==================================================
 Status:              FAIL
 Pages detected:      1
-Selectable chars:    152
+Selectable chars:    171
 Dark overlay rects:  1
 Overlay annotations: 0
 Sensitive patterns:  3
@@ -48,17 +55,29 @@ Exposed patterns (masked locally):
   - [Email Address] ja********om
 ```
 
+The checker also prints a short `WARNING` with a link to the browser redactor whenever the status is `FAIL`.
+
 ### 2. Audit Any Local PDF File
 
 ```bash
 node bin/check-redaction.mjs path/to/statement.pdf
+# or, without cloning:
+npx github:yy987y/pdf-redaction-leak-checker path/to/statement.pdf
 ```
 
-For CI pipelines or scripts (outputs structured JSON and exits with code `1` on `FAIL`):
+For CI pipelines or scripts, add `--json` to get a structured report:
 
 ```bash
 node bin/check-redaction.mjs path/to/statement.pdf --json
 ```
+
+Exit codes: `0` = `PASS` or `WARN`, `1` = `FAIL`, `2` = file not found.
+
+| Status | Meaning |
+| --- | --- |
+| `FAIL` | A sensitive pattern was found in selectable text, or the file contains both dark filled rectangles and selectable text |
+| `WARN` | No `FAIL` condition matched, but the file still has selectable text or overlay-style annotations — review it manually |
+| `PASS` | No selectable text and no overlay annotations were found |
 
 ## How True Pixel Burn-In Fixes It
 
