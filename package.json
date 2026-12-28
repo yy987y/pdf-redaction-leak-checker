@@ -5,8 +5,8 @@
   "type": "module",
   "license": "MIT",
   "bin": {
-    "pdf-redaction-leak-checker": "./bin/check-redaction.mjs",
-    "check-pdf-redaction": "./bin/check-redaction.mjs"
+    "pdf-redaction-leak-checker": "bin/check-redaction.mjs",
+    "check-pdf-redaction": "bin/check-redaction.mjs"
   },
   "files": [
     "bin/",
@@ -31,7 +31,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yy987y/pdf-redaction-leak-checker.git"
+    "url": "git+https://github.com/yy987y/pdf-redaction-leak-checker.git"
   },
   "bugs": {
     "url": "https://github.com/yy987y/pdf-redaction-leak-checker/issues"
