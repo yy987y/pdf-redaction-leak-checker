@@ -5,8 +5,8 @@ A zero-dependency Node.js CLI to verify whether a "redacted" PDF (such as a bank
 Runs entirely on your machine: it only uses Node's built-in `fs`, `path`, and `zlib` modules and makes no network requests.
 
 ```bash
-# Run straight from GitHub (Node.js 18+, nothing to install)
-npx github:yy987y/pdf-redaction-leak-checker path/to/statement.pdf
+# Node.js 18+, nothing to install
+npx pdf-redaction-leak-checker path/to/file.pdf
 ```
 
 > **Prefer a GUI?** The same check runs in your browser at
@@ -28,6 +28,12 @@ Visually, the number looks blacked out. Inside the PDF file, however, the origin
 ## Quick Start (Zero Dependencies)
 
 Requires Node.js 18+. No `npm install` needed.
+
+```bash
+npx pdf-redaction-leak-checker path/to/file.pdf
+```
+
+Prefer a global install? `npm install -g pdf-redaction-leak-checker`, then run `pdf-redaction-leak-checker path/to/file.pdf` (the shorter alias `check-pdf-redaction` also works).
 
 ### 1. Reproduce the Fake Black-Box Leak Locally
 
@@ -60,15 +66,17 @@ The checker also prints a short `WARNING` with a link to the browser redactor wh
 ### 2. Audit Any Local PDF File
 
 ```bash
+npx pdf-redaction-leak-checker path/to/statement.pdf
+# from a clone of this repo:
 node bin/check-redaction.mjs path/to/statement.pdf
-# or, without cloning:
+# optional: run the latest commit straight from GitHub
 npx github:yy987y/pdf-redaction-leak-checker path/to/statement.pdf
 ```
 
 For CI pipelines or scripts, add `--json` to get a structured report:
 
 ```bash
-node bin/check-redaction.mjs path/to/statement.pdf --json
+npx pdf-redaction-leak-checker path/to/statement.pdf --json
 ```
 
 Exit codes: `0` = `PASS` or `WARN`, `1` = `FAIL`, `2` = file not found.
