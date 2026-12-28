@@ -5,7 +5,16 @@
   "type": "module",
   "license": "MIT",
   "bin": {
+    "pdf-redaction-leak-checker": "./bin/check-redaction.mjs",
     "check-pdf-redaction": "./bin/check-redaction.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
     "demo": "node scripts/create-leaky-demo.mjs && node bin/check-redaction.mjs demo-leaky-statement.pdf"
@@ -23,6 +32,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/yy987y/pdf-redaction-leak-checker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yy987y/pdf-redaction-leak-checker/issues"
   },
   "homepage": "https://redactstatement.com/pdf-redaction-checker/"
 }
